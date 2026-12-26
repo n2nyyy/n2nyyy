@@ -1,7 +1,7 @@
 <details>
 <summary><picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/red-terminal-mobile-still.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/red-terminal-still.webp"><source media="(max-width: 600px)" srcset="assets/red-terminal-mobile.webp"><img src="assets/red-terminal.webp" alt="Anthony (@n2nyyy) builds desktop and web apps. Click the sleeping pixel cat to wake it." width="1080"></picture></summary>
 
-<picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/cat-startled-swipe-mobile-still.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/cat-startled-swipe-still.webp"><source media="(max-width: 600px)" srcset="assets/cat-startled-swipe-mobile.webp"><img src="assets/cat-startled-swipe.webp" alt="The startled cat wakes up, hisses, and swipes at you, leaving three pixel claw marks." width="1080"></picture>
+<picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/cat-swipe-loop-mobile-still.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/cat-swipe-loop-still.webp"><source media="(max-width: 600px)" srcset="assets/cat-swipe-loop-mobile.webp"><img src="assets/cat-swipe-loop.webp" alt="The startled cat wakes up, hisses, and swipes at you, leaving three pixel claw marks." width="1080"></picture>
 
 </details>
 
