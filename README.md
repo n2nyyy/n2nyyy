@@ -2,7 +2,7 @@
 
 I build desktop and web apps. The cat handles code review.
 
-![Pixel art of a cat at a glowing terminal on a rainy night](assets/after-hours.webp)
+![Animated pixel art of a sleeping cat beside a glowing terminal on a rainy night](assets/after-hours.gif)
 
 ## Selected projects
 
