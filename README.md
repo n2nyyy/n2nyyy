@@ -1,38 +1,41 @@
-# Hey, I’m Anthony.
+<details>
+<summary><picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/red-terminal-mobile-still.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/red-terminal-still.webp"><source media="(max-width: 600px)" srcset="assets/red-terminal-mobile.webp"><img src="assets/red-terminal.webp" alt="Anthony (@n2nyyy) builds desktop and web apps. Click the sleeping pixel cat to wake it." width="1080"></picture></summary>
 
-I build desktop and web apps. The cat handles code review.
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cat-awake-still.webp"><img src="assets/cat-awake.webp" alt="The cat opens its eyes and says mrrp! You interrupted a very important nap." width="1080" height="207"></picture>
 
-![Animated pixel art of a sleeping cat beside a glowing terminal on a rainy night](assets/after-hours.gif)
+</details>
 
 ## Selected projects
 
 ### [Deceit · Presenter Panel](https://github.com/n2nyyy/Deceit)
 
-A floating Windows assistant for presentations and demos. Ask a question and read the response as it streams into the panel.
+A floating Windows assistant that streams answers during presentations and demos. `C#` `WinForms` `.NET`
 
 <details>
-<summary>See what’s inside</summary>
+<summary>Inside Deceit</summary>
 
-Built with **C#**, **.NET**, and **WinForms**. The rehearsal mode lets you try the panel with a sample slide and a test response.
-
-[Open the rehearsal instructions ↗](https://github.com/n2nyyy/Deceit#take-it-for-a-rehearsal)
+Try the panel with a sample slide and a test response in [rehearsal mode](https://github.com/n2nyyy/Deceit#take-it-for-a-rehearsal).
 
 </details>
 
 ### [Alexis Construction Services Portal](https://github.com/n2nyyy/infosoft-exam)
 
-A web portal for booking site visits and managing schedules, billing, and inventory.
+A web portal for booking visits and managing scheduling, billing, and inventory. `Node.js` `Express` `EJS` `SQLite`
 
 <details>
-<summary>See what’s inside</summary>
+<summary>Inside the portal</summary>
 
-Built with **Node.js**, **Express**, **EJS**, and **SQLite**. Clients request a visit through the public booking page. Staff manage scheduling and billing from the admin dashboard.
-
-[Explore the project features ↗](https://github.com/n2nyyy/infosoft-exam#features)
+Clients request a visit through the public booking page. Staff manage schedules and billing from the admin dashboard. [Explore the project features ↗](https://github.com/n2nyyy/infosoft-exam#features)
 
 </details>
 
 [Browse all my repositories ↗](https://github.com/n2nyyy?tab=repositories)
+
+## Contribution activity
+
+![Red calendar showing a snapshot of my public GitHub contributions. Darker squares show lower activity and brighter squares show higher activity.](assets/red-contributions.webp)
+
+Snapshot through December 26, 2026.
 
 ## The cat’s code review
 
