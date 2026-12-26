@@ -1,7 +1,7 @@
 <details>
 <summary><picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/red-terminal-mobile-still.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/red-terminal-still.webp"><source media="(max-width: 600px)" srcset="assets/red-terminal-mobile.webp"><img src="assets/red-terminal.webp" alt="Anthony (@n2nyyy) builds desktop and web apps. Click the sleeping pixel cat to wake it." width="1080"></picture></summary>
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cat-awake-still.webp"><img src="assets/cat-awake.webp" alt="The cat opens its eyes and says mrrp! You interrupted a very important nap." width="1080" height="207"></picture>
+<picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/cat-awake-mobile-still.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/cat-awake-still.webp"><source media="(max-width: 600px)" srcset="assets/cat-awake-mobile.webp"><img src="assets/cat-awake.webp" alt="The cat opens its eyes and says mrrp! You interrupted a very important nap." width="1080"></picture>
 
 </details>
 
