@@ -89,18 +89,17 @@ async function recentCommits() {
 }
 const recent = await recentCommits();
 const repoLanguages = new Map();
-for (const repo of candidates) {
+for (const repo of repos) {
   repoLanguages.set(
     repo.name,
     await api(`repos/${owner}/${repo.name}/languages`),
   );
 }
-const languages = projects.map((repo) => repoLanguages.get(repo.name));
 const stack = await detectStack(candidates, repoLanguages, api);
 console.log("Detected technologies", stack);
 const totals = new Map();
-for (const project of languages) {
-  for (const [language, size] of Object.entries(project)) {
+for (const languages of repoLanguages.values()) {
+  for (const [language, size] of Object.entries(languages)) {
     totals.set(language, (totals.get(language) || 0) + size);
   }
 }
@@ -159,7 +158,7 @@ const splits = langs.map((l, i) =>
   ),
 );
 const shares = splits.map((s, i) => s - (splits[i - 1] || 0));
-console.log({ total, active, best, date, shares });
+console.log({ total, active, best, date, shares, publicRepos: repoLanguages.size, bytes });
 const esc = (s) => String(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;");
 const rect = (x, y, w, h, c, r = 1) =>
   '<rect x="' +
@@ -305,7 +304,7 @@ function card(repo, index) {
     rest = Array.from(rest).slice(cut).join("").trim();
   }
   const tags =
-    Object.keys(languages[index]).slice(0, 3).join(" / ") || repo.language;
+    Object.keys(repoLanguages.get(repo.name)).slice(0, 3).join(" / ") || repo.language;
   const body =
     txt(24, 42, clip(name, 25), 25, red, 700) +
     txt(430, 42, "↗", 22) +
@@ -406,7 +405,7 @@ for (const mobile of [false, true]) {
   stats += txt(
     lx,
     ly + 269,
-    langs.length ? "By code size in featured projects" : "No language data yet",
+    langs.length ? "By code size across all public repos" : "No language data yet",
     16,
     dim,
   );
@@ -531,7 +530,7 @@ const summary =
   repos.length +
   " repositories including " +
   repos.filter((r) => !r.fork).length +
-  " originals. Project languages by size: " +
+  " originals. Languages by code size across all public repositories: " +
   langs.map(([name], i) => name + " " + shares[i] + "%").join(", ") +
   ".";
 const activity =
