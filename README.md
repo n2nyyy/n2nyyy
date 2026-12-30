@@ -1,7 +1,7 @@
 <details>
-<summary><picture><source media="(max-width: 600px)" srcset="assets/grid-intro-small.svg"><img src="assets/grid-intro.svg" width="960" alt="Anthony (@n2nyyy) builds desktop and web apps. Click the sleeping pixel cat to wake it."></picture></summary>
+<summary><picture><source media="(max-width: 600px)" srcset="assets/grid-portrait-small.svg"><img src="assets/grid-portrait.svg" width="960" alt="Anthony (@n2nyyy) builds desktop and web apps."></picture></summary>
 
-<picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/cat-claw-loop-mobile-still.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/cat-claw-loop-still.webp"><source media="(max-width: 600px)" srcset="assets/cat-claw-loop-mobile.webp"><img src="assets/cat-claw-loop.webp" alt="The startled cat wakes up, hisses, and swipes at you, leaving three pixel claw marks." width="1080"></picture>
+<picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/after-hours-surprise-mobile-still.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/after-hours-surprise-still.webp"><source media="(max-width: 600px)" srcset="assets/after-hours-surprise-mobile.webp"><img src="assets/after-hours-surprise.webp" alt="In a rainy pixel-art room, the cat wakes beside a glowing computer, hisses and swipes at the screen." width="1080"></picture>
 
 </details>
 
@@ -27,26 +27,5 @@
 <!-- featured:end -->
 
 <p align="center"><a href="https://github.com/n2nyyy?tab=repositories"><img src="assets/grid-repos.svg" width="45%" alt="All repositories"></a> <a href="https://github.com/n2nyyy/n2nyyy"><img src="assets/grid-source.svg" width="45%" alt="Profile source"></a></p>
-
-<details>
-<summary>The cat’s code review</summary>
-
-A function worked until the cat sat on the keyboard. Guess which return value made it into the commit.
-
-<details>
-<summary><code>return true</code></summary>
-
-The cat left a review comment: “Needs more paws.”
-
-</details>
-
-<details>
-<summary><code>return "meow"</code></summary>
-
-**Approved.** CI confirms that all nine lives passed.
-
-</details>
-
-</details>
 
 <picture><source media="(max-width: 600px)" srcset="assets/grid-push-small.svg"><img src="assets/grid-push.svg" width="960" alt="Terminal animation · git push origin main · Up to date"></picture>
