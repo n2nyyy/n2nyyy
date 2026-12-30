@@ -170,7 +170,7 @@ export function renderStack(
     const { path, color, initials } = icons[name] ?? {};
     const icon = path
       ? `<path fill="${color}" transform="translate(${center - 18} ${y + 14}) scale(1.5)" d="${path}"/>`
-      : txt(0, y + 46, initials ?? clip(name, 3), 27, color ?? "#ff8585", 700);
+      : txt(0, y + 46, initials ?? clip(name, 3), 27, color ?? "#ffd09d", 700);
     const label = clip(name, mobile ? 13 : 16);
     const size = Math.min(
       mobile ? 15 : 17,
@@ -179,9 +179,9 @@ export function renderStack(
     const centered = (content) =>
       `<g text-anchor="middle" transform="translate(${center} 0)">${content}</g>`;
     const tile =
-      rect(x + 4, y, cell - 8, 94, "#211015", 10) +
+      rect(x + 4, y, cell - 8, 94, "#292238", 10) +
       (path ? icon : centered(icon)) +
-      centered(txt(0, y + 76, label, size, "#fff3ee", 700));
+      centered(txt(0, y + 76, label, size, "#f7ebdc", 700));
     body += anim("flip", i * Math.min(0.115, 2 / names.length), tile);
   });
   save(

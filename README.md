@@ -1,7 +1,7 @@
 <details>
 <summary><picture><source media="(max-width: 600px)" srcset="assets/grid-portrait-small.svg"><img src="assets/grid-portrait.svg" width="960" alt="Anthony (@n2nyyy) builds desktop and web apps."></picture></summary>
 
-<picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/after-hours-surprise-mobile-still.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/after-hours-surprise-still.webp"><source media="(max-width: 600px)" srcset="assets/after-hours-surprise-mobile.webp"><img src="assets/after-hours-surprise.webp" alt="In a rainy pixel-art room, the cat wakes beside a glowing computer, hisses and swipes at the screen." width="1080"></picture>
+<picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/midnight-swipe-mobile-still.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/midnight-swipe-still.webp"><source media="(max-width: 600px)" srcset="assets/midnight-swipe-mobile.webp"><img src="assets/midnight-swipe.webp" alt="In a rainy pixel-art room, the cat wakes beside a glowing computer, hisses and swipes at the screen." width="1080"></picture>
 
 </details>
 
@@ -9,7 +9,7 @@
 
 <picture><source media="(max-width: 600px)" srcset="assets/grid-stack-small.svg"><img src="assets/grid-stack.svg" width="960" alt="C#, .NET, WinForms, JavaScript, TypeScript, Node.js, Express, SQLite, EJS, HTML, CSS, Bootstrap, Playwright, Nodemon, Git, Actions"></picture>
 
-<picture><source media="(max-width: 600px)" srcset="assets/grid-stats-small.svg"><img src="assets/grid-stats.svg" width="960" alt="142 public contributions on 35 days, 6 repositories including 5 originals. Languages by code size across all public repositories: EJS 52%, C# 40%, JavaScript 5%, TypeScript 3%."></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/grid-stats-small.svg"><img src="assets/grid-stats.svg" width="960" alt="143 public contributions on 35 days, 6 repositories including 5 originals. Languages by code size across all public repositories: EJS 52%, C# 40%, JavaScript 5%, TypeScript 3%."></picture>
 
 <picture><source media="(max-width: 600px)" srcset="assets/grid-activity-small.svg"><img src="assets/grid-activity.svg" width="960" alt="Public contributions through 2026-12-30. Longest streak of 5 days."></picture>
 

@@ -109,9 +109,9 @@ if (langs.length > 4)
     langs.splice(3).reduce((sum, item) => sum + item[1], 0),
   ]);
 
-const red = "#ff343e",
-  white = "#fff3ee",
-  dim = "#c6a9ae";
+const mint = "#9be9be",
+  white = "#f7ebdc",
+  dim = "#c2b6cf";
 
 const counts = new Map(
   [
@@ -150,7 +150,7 @@ for (const d of days) {
 const date = days.at(-1).date;
 
 const bytes = langs.reduce((s, l) => s + l[1], 0);
-const colors = ["#f41c28", "#ffeae1", "#f78582", "#963248"];
+const colors = ["#a8dfbd", "#ffd099", "#ae96d9", "#697bad"];
 const splits = langs.map((l, i) =>
   Math.round(
     (100 * langs.slice(0, i + 1).reduce((s, a) => s + a[1], 0)) / bytes,
@@ -196,7 +196,7 @@ const anim = (type, delay, child) =>
   child +
   "</g>";
 const title = (x, y, t, sub = "") =>
-  rect(x, y - 14, 13, 13, red, 2) +
+  rect(x, y - 14, 13, 13, mint, 2) +
   txt(x + 25, y, t, 23, white, 700) +
   txt(x + 40 + t.length * 14, y, sub, 16, dim);
 const seq = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join("");
@@ -222,7 +222,7 @@ function save(name, w, h, body) {
       '"><style>' +
       css +
       "</style>" +
-      rect(1, 1, w - 2, h - 2, "#10070b", 17) +
+      rect(1, 1, w - 2, h - 2, "#171327", 17) +
       body +
       "</svg>",
   );
@@ -238,15 +238,15 @@ function logPanel(mobile) {
   let content = title(27, 42, "about", "git log --no-merges");
   if (!recent.length)
     return content + txt(27, 92, "No recent public commits", 18, dim);
-  content += rect(37, 82, 3, spacing * (recent.length - 1), "#ae222d");
+  content += rect(37, 82, 3, spacing * (recent.length - 1), "#62517b");
   recent.forEach((entry, i) => {
     const y = 88 + i * spacing;
     const label = clip(entry.repo, mobile ? 16 : 19);
     const heading =
-      rect(30, y - 13, 17, 17, red, 3) +
-      (i === 0 ? rect(33, y - 10, 11, 11, "#10070b") : "") +
+      rect(30, y - 13, 17, 17, mint, 3) +
+      (i === 0 ? rect(33, y - 10, 11, 11, "#171327") : "") +
       txt(65, y, entry.sha, 17, dim) +
-      txt(156, y, label, 18, red, 700) +
+      txt(156, y, label, 18, mint, 700) +
       txt(mobile ? 365 : 822, y, entry.date.slice(0, 10), 16, dim);
     const firstLine = clip(entry.subject, mobile ? 39 : 73);
     let message = txt(65, y + 25, firstLine, 17);
@@ -301,14 +301,14 @@ function card(repo, index) {
   ].filter(Boolean).join(" · ") || "Public repository";
   const fontSize = Math.min(25, Math.floor(614 / Math.min(33, name.length)));
   const body =
-    txt(24, 42, clip(name, 33), fontSize, red, 700) +
+    txt(24, 42, clip(name, 33), fontSize, mint, 700) +
     txt(430, 42, "↗", 22) +
     anim(
       "reveal",
       0.15 + (index % 10) * 0.18,
       lines.map((line, i) => txt(24, 86 + 26 * i, line, 18)).join(""),
     ) +
-    rect(24, 155, 11, 11, red) +
+    rect(24, 155, 11, 11, mint) +
     txt(
       49,
       166,
@@ -362,7 +362,7 @@ for (const mobile of [false, true]) {
           217 - j * 11,
           79,
           9,
-          j === bars - 1 ? "#ff9390" : j < 4 ? "#87121f" : "#e62432",
+          j === bars - 1 ? "#ffd09d" : j < 4 ? "#454066" : "#7c82ba",
           1,
         ),
       ),
@@ -407,7 +407,7 @@ for (const mobile of [false, true]) {
   out("stats", ly + 295, stats);
   let graph = title(27, 42, "streak", date);
   const pitch = mobile ? 8.4 : 16;
-  const levels = ["#30141b", "#7f1724", "#bd1929", "#fb3540", "#ffa39b"];
+  const levels = ["#302941", "#52476c", "#76658e", "#aba1c9", "#b5efc5"];
   const lastMonth = new Set();
   days.forEach((d) => {
     const x = 26 + d.week * pitch;
@@ -439,12 +439,12 @@ for (const mobile of [false, true]) {
       bottom,
       "Longest streak  " + best + " days",
       mobile ? 16 : 20,
-      "#ff8585",
+      "#ffd09d",
     );
   out("activity", bottom + 28, graph);
 
   let footer =
-    txt(27, 42, "$", 24, red, 700) +
+    txt(27, 42, "$", 24, mint, 700) +
     [..."git push origin main"]
       .map((c, i) =>
         anim("light", i * 0.044, txt(51 + i * 14, 42, c, 23, white, 700)),
@@ -471,14 +471,14 @@ for (const mobile of [false, true]) {
         104,
         mobile ? 8 : 11,
         13,
-        i > blocks * 0.8 ? "#ff9390" : red,
+        i > blocks * 0.8 ? "#ffd09d" : mint,
       ),
     ),
   );
   footer += anim(
     "reveal",
     1.6,
-    txt(mobile ? 309 : 754, 116, "Up to date", mobile ? 16 : 19, "#ff9390"),
+    txt(mobile ? 309 : 754, 116, "Up to date", mobile ? 16 : 19, "#ffd09d"),
   );
   out("push", 146, footer);
 }
