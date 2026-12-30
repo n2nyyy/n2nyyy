@@ -20,7 +20,7 @@
   <a href="https://github.com/n2nyyy/infosoft-exam"><img src="assets/grid-alexis.svg" width="410" alt="Alexis · Construction scheduling and billing in Node.js, EJS and SQLite"></a>
 </p>
 
-<p align="center"><a href="https://github.com/n2nyyy?tab=repositories">All repositories ↗</a>　·　<a href="https://github.com/n2nyyy/n2nyyy">Profile source ↗</a></p>
+<p align="center"><a href="https://github.com/n2nyyy?tab=repositories"><img src="assets/grid-repos.svg" width="45%" alt="All repositories"></a> <a href="https://github.com/n2nyyy/n2nyyy"><img src="assets/grid-source.svg" width="45%" alt="Profile source"></a></p>
 
 <details>
 <summary>The cat’s code review</summary>
