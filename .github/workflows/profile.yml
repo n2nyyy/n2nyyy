@@ -8,6 +8,8 @@ on:
     paths:
       - '.github/workflows/profile.yml'
       - '.github/charts.mjs'
+      - '.github/stack.mjs'
+      - '.github/icons.json'
 
 permissions:
   contents: write
@@ -33,7 +35,7 @@ jobs:
         run: node .github/charts.mjs
       - name: Publish changed charts together
         run: |
-          git add README.md assets/grid-{stats,activity,push,log,projects}{,-small}.svg
+          git add README.md assets/grid-{stats,activity,push,log,projects,stack}{,-small}.svg
           for card in assets/grid-featured-*.svg; do
             if test -f "$card"; then git add "$card"; fi
           done

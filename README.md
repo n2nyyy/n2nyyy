@@ -7,7 +7,7 @@
 
 <picture><source media="(max-width: 600px)" srcset="assets/grid-log-small.svg"><img src="assets/grid-log.svg" width="960" alt="Latest public commits · Deceit · Add PanelButton and layout for PanelWindow / Deceit · feat: Implement Presenter Panel with account management, hotkey support, and rehearsal mode / Deceit · Remove obsolete NuGet cache file to clean up project directory"></picture>
 
-<picture><source media="(max-width: 600px)" srcset="assets/grid-stack-small.svg"><img src="assets/grid-stack.svg" width="960" alt="C#, .NET, JavaScript, TypeScript, Node.js, Express, SQLite, EJS, HTML, CSS, Bootstrap and Git"></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/grid-stack-small.svg"><img src="assets/grid-stack.svg" width="960" alt="C#, .NET, WinForms, JavaScript, TypeScript, Node.js, Express, SQLite, EJS, HTML, CSS, Bootstrap, Playwright, Nodemon, Git, Actions"></picture>
 
 <picture><source media="(max-width: 600px)" srcset="assets/grid-stats-small.svg"><img src="assets/grid-stats.svg" width="960" alt="139 public contributions on 35 days, 6 repositories including 5 originals. Project languages by size: EJS 52%, C# 40%, JavaScript 5%, TypeScript 3%."></picture>
 

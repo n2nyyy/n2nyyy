@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { detectStack, renderStack } from "./stack.mjs";
 import { setTimeout as delay } from "node:timers/promises";
 const root = "assets/";
 const owner = "n2nyyy";
@@ -86,10 +87,17 @@ async function recentCommits() {
   }
   return entries.slice(0, 3);
 }
-const [recent, ...languages] = await Promise.all([
-  recentCommits(),
-  ...projects.map((repo) => api(`repos/${owner}/${repo.name}/languages`)),
-]);
+const recent = await recentCommits();
+const repoLanguages = new Map();
+for (const repo of candidates) {
+  repoLanguages.set(
+    repo.name,
+    await api(`repos/${owner}/${repo.name}/languages`),
+  );
+}
+const languages = projects.map((repo) => repoLanguages.get(repo.name));
+const stack = await detectStack(candidates, repoLanguages, api);
+console.log("Detected technologies", stack);
 const totals = new Map();
 for (const project of languages) {
   for (const [language, size] of Object.entries(project)) {
@@ -307,7 +315,16 @@ function card(repo, index) {
       lines.map((line, i) => txt(24, 86 + 26 * i, line, 18)).join(""),
     ) +
     rect(24, 155, 11, 11, red) +
-    txt(49, 166, clip(tags.replaceAll("JavaScript", "JS").replaceAll("TypeScript", "TS"), 26), 16, dim) +
+    txt(
+      49,
+      166,
+      clip(
+        tags.replaceAll("JavaScript", "JS").replaceAll("TypeScript", "TS"),
+        26,
+      ),
+      16,
+      dim,
+    ) +
     txt(344, 166, repo.pushed_at.slice(0, 10), 16, dim);
   const key = "grid-featured-" + (index + 1);
   save(key, 470, 196, body);
@@ -322,6 +339,7 @@ for (const mobile of [false, true]) {
   const w = mobile ? 500 : 960,
     suffix = mobile ? "-small" : "";
   const out = (key, h, body) => save("grid-" + key + suffix, w, h, body);
+  renderStack(stack, mobile, { title, txt, rect, anim, clip, save });
   out(
     "log",
     recent.length ? 84 + recent.length * (mobile ? 91 : 59) : 121,
@@ -486,7 +504,11 @@ ${cards}
 <!-- featured:end -->`,
 );
 const readme = describe(
-  updated,
+  describe(
+    updated,
+    "stack",
+    stack.join(", ") || "No public technologies detected",
+  ),
   "log",
   "Latest public commits · " +
     recent.map((e) => e.repo + " · " + e.subject).join(" / "),
