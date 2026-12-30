@@ -33,9 +33,12 @@ jobs:
         run: node .github/charts.mjs
       - name: Publish changed charts together
         run: |
-          git add README.md assets/grid-{stats,activity,push}{,-small}.svg
+          git add README.md assets/grid-{stats,activity,push,log,projects}{,-small}.svg
+          for card in assets/grid-featured-*.svg; do
+            if test -f "$card"; then git add "$card"; fi
+          done
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Refresh profile activity and languages"
+          git commit -m "Refresh profile activity, projects and charts"
           git push origin HEAD:main

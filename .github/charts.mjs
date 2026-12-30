@@ -2,9 +2,11 @@ import fs from "node:fs";
 import { setTimeout as delay } from "node:timers/promises";
 const root = "assets/";
 const owner = "n2nyyy";
-const projects = ["Deceit", "infosoft-exam"];
 async function fetchPublic(url) {
-  const headers = { "Accept-Language": "en-US", "User-Agent": "n2nyyy-profile" };
+  const headers = {
+    "Accept-Language": "en-US",
+    "User-Agent": "n2nyyy-profile",
+  };
   if (url.startsWith("https://api.github.com/") && process.env.GH_TOKEN) {
     headers.Authorization = "Bearer " + process.env.GH_TOKEN;
   }
@@ -31,14 +33,62 @@ async function publicRepos() {
     const batch = await api(
       "users/" + owner + "/repos?type=owner&per_page=100&page=" + page,
     );
-    results.push(...batch.filter(repo => !repo.private));
+    results.push(...batch.filter((repo) => !repo.private));
     if (batch.length < 100) return results;
   }
 }
-const [html, repos, ...languages] = await Promise.all([
+const [html, repos] = await Promise.all([
   fetchPublic("https://github.com/users/" + owner + "/contributions"),
   publicRepos(),
-  ...projects.map((name) => api("repos/" + owner + "/" + name + "/languages")),
+]);
+const candidates = repos
+  .filter(
+    (r) => r.name !== owner && !r.fork && !r.archived && r.size && r.pushed_at,
+  )
+  .sort(
+    (a, b) =>
+      b.pushed_at.localeCompare(a.pushed_at) || a.name.localeCompare(b.name),
+  );
+const projects = candidates.filter((repo) => repo.language).slice(0, 2);
+const clean = (text) =>
+  text
+    .replace(/[\u0000-\u001f\u007f]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+async function recentCommits() {
+  const entries = [];
+  for (const repo of candidates) {
+    // A repository last pushed before the third entry cannot contain a newer push.
+    if (entries.length >= 3 && repo.pushed_at < entries[2].date) break;
+    for (let page = 1; ; page++) {
+      const batch = await api(
+        `repos/${owner}/${repo.name}/commits?author=${owner}&per_page=30&page=${page}`,
+      );
+      const direct = batch.filter((item) => item.parents.length < 2);
+      for (const { sha, commit } of direct) {
+        const subject =
+          clean(commit.message.split("\n")[0]) || "Updated project";
+        entries.push({
+          sha: sha.slice(0, 7),
+          repo: repo.name,
+          subject,
+          date: commit.committer.date,
+        });
+      }
+      entries.sort((a, b) => b.date.localeCompare(a.date));
+      if (
+        batch.length < 30 ||
+        (entries.length >= 3 &&
+          batch.at(-1).commit.committer.date <= entries[2].date)
+      )
+        break;
+    }
+  }
+  return entries.slice(0, 3);
+}
+const [recent, ...languages] = await Promise.all([
+  recentCommits(),
+  ...projects.map((repo) => api(`repos/${owner}/${repo.name}/languages`)),
 ]);
 const totals = new Map();
 for (const project of languages) {
@@ -47,7 +97,6 @@ for (const project of languages) {
   }
 }
 const langs = [...totals].sort((a, b) => b[1] - a[1]);
-if (!langs.length) throw Error("No languages returned");
 if (langs.length > 4)
   langs.push([
     "Other",
@@ -172,19 +221,113 @@ function save(name, w, h, body) {
       "</svg>",
   );
 }
-const letters = {
-  A: "01110100011000111111100011000110001",
-  N: "10001110011010110101100111000110001",
-  T: "11111001000010000100001000010000100",
-  H: "10001100011000111111100011000110001",
-  O: "01110100011000110001100011000101110",
-  Y: "10001100010101000100001000010000100",
-};
+function clip(text, limit) {
+  const letters = Array.from(text);
+  return letters.length <= limit
+    ? text
+    : letters.slice(0, limit - 1).join("") + "…";
+}
+function logPanel(mobile) {
+  const spacing = mobile ? 91 : 59;
+  let content = title(27, 42, "about", "git log --no-merges");
+  if (!recent.length)
+    return content + txt(27, 92, "No recent public commits", 18, dim);
+  content += rect(37, 82, 3, spacing * (recent.length - 1), "#ae222d");
+  recent.forEach((entry, i) => {
+    const y = 88 + i * spacing;
+    const label = clip(entry.repo, mobile ? 16 : 19);
+    const heading =
+      rect(30, y - 13, 17, 17, red, 3) +
+      (i === 0 ? rect(33, y - 10, 11, 11, "#10070b") : "") +
+      txt(65, y, entry.sha, 17, dim) +
+      txt(156, y, label, 18, red, 700) +
+      txt(mobile ? 365 : 822, y, entry.date.slice(0, 10), 16, dim);
+    const firstLine = clip(entry.subject, mobile ? 39 : 73);
+    let message = txt(65, y + 25, firstLine, 17);
+    if (mobile && firstLine !== entry.subject) {
+      const split =
+        firstLine.lastIndexOf(" ") > 18 ? firstLine.lastIndexOf(" ") : 38;
+      message =
+        txt(
+          65,
+          y + 25,
+          Array.from(entry.subject).slice(0, split).join(""),
+          17,
+        ) +
+        txt(
+          65,
+          y + 48,
+          clip(Array.from(entry.subject).slice(split).join("").trim(), 39),
+          17,
+        );
+    }
+    content += anim("reveal", i * 0.22, heading + message);
+  });
+  return content;
+}
+const defaults = new Map([
+  [
+    "Deceit",
+    ["Deceit", "A floating Windows panel for questions during live demos."],
+  ],
+  [
+    "infosoft-exam",
+    [
+      "Alexis",
+      "Schedule construction visits, track equipment and bill clients.",
+    ],
+  ],
+]);
+function card(repo, index) {
+  const [name, fallback] = defaults.get(repo.name) ?? [
+    repo.name,
+    repo.language + " project",
+  ];
+  const description = clean(repo.description || fallback);
+  const lines = [];
+  let rest = description;
+  while (rest && lines.length < 2) {
+    const line = clip(rest, 35);
+    if (line === rest || lines.length === 1) {
+      lines.push(line);
+      break;
+    }
+    const cut = line.lastIndexOf(" ") > 12 ? line.lastIndexOf(" ") : 34;
+    lines.push(Array.from(rest).slice(0, cut).join(""));
+    rest = Array.from(rest).slice(cut).join("").trim();
+  }
+  const tags =
+    Object.keys(languages[index]).slice(0, 3).join(" / ") || repo.language;
+  const body =
+    txt(24, 42, clip(name, 25), 25, red, 700) +
+    txt(430, 42, "↗", 22) +
+    anim(
+      "reveal",
+      0.15 + index * 0.18,
+      lines.map((line, i) => txt(24, 86 + 26 * i, line, 18)).join(""),
+    ) +
+    rect(24, 155, 11, 11, red) +
+    txt(49, 166, clip(tags, 23), 16, dim) +
+    txt(344, 166, repo.pushed_at.slice(0, 10), 16, dim);
+  const key = "grid-featured-" + (index + 1);
+  save(key, 470, 196, body);
+  const alt = esc(name + " · " + description + " · " + tags).replaceAll(
+    '"',
+    "&quot;",
+  );
+  return `  <a href="https://github.com/${owner}/${repo.name}"><img src="assets/${key}.svg" width="410" alt="${alt}"></a>`;
+}
 
 for (const mobile of [false, true]) {
   const w = mobile ? 500 : 960,
     suffix = mobile ? "-small" : "";
   const out = (key, h, body) => save("grid-" + key + suffix, w, h, body);
+  out(
+    "log",
+    recent.length ? 70 + recent.length * (mobile ? 91 : 59) : 121,
+    logPanel(mobile),
+  );
+  out("projects", 70, title(27, 42, "projects", "sorted by last push"));
 
   let stats = title(27, 41, "stats", "log scale");
   const metrics = [
@@ -218,7 +361,7 @@ for (const mobile of [false, true]) {
   const lx = mobile ? 27 : 511,
     ly = mobile ? 290 : 0;
   stats += title(lx, ly + 41, "languages");
-  stats += seq(100, (i) =>
+  stats += seq(langs.length ? 100 : 0, (i) =>
     anim(
       "light",
       i * 0.012,
@@ -242,7 +385,13 @@ for (const mobile of [false, true]) {
       ) +
       txt(lx + 375, ly + 93 + i * 39, shares[i] + "%", 17, dim);
   });
-  stats += txt(lx, ly + 269, "By code size across both projects", 16, dim);
+  stats += txt(
+    lx,
+    ly + 269,
+    langs.length ? "By code size in featured projects" : "No language data yet",
+    16,
+    dim,
+  );
   out("stats", ly + 295, stats);
   let graph = title(27, 42, "streak", date);
   const pitch = mobile ? 8.4 : 16;
@@ -322,7 +471,26 @@ for (const mobile of [false, true]) {
   out("push", 146, footer);
 }
 
-const readme = fs.readFileSync("README.md", "utf8");
+const template = fs.readFileSync("README.md", "utf8");
+const region = /<!-- featured:start -->[\s\S]*?<!-- featured:end -->/;
+if (!region.test(template)) throw Error("Missing featured project markers");
+const cards = projects.length
+  ? projects.map(card).join("\n")
+  : "No public code projects yet.";
+const updated = template.replace(
+  region,
+  () => `<!-- featured:start -->
+<p align="center">
+${cards}
+</p>
+<!-- featured:end -->`,
+);
+const readme = describe(
+  updated,
+  "log",
+  "Latest public commits · " +
+    recent.map((e) => e.repo + " · " + e.subject).join(" / "),
+);
 function describe(markdown, key, description) {
   const pattern = new RegExp(
     '(<img src="assets/grid-' + key + '[.]svg"[^>]*alt=")[^"]*"',

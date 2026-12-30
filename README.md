@@ -5,7 +5,7 @@
 
 </details>
 
-<picture><source media="(max-width: 600px)" srcset="assets/grid-log-small.svg"><img src="assets/grid-log.svg" width="960" alt="About Anthony · Deceit, Alexis and my interactive GitHub profile"></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/grid-log-small.svg"><img src="assets/grid-log.svg" width="960" alt="Latest public commits · Deceit · Add PanelButton and layout for PanelWindow / Deceit · feat: Implement Presenter Panel with account management, hotkey support, and rehearsal mode / Deceit · Remove obsolete NuGet cache file to clean up project directory"></picture>
 
 <picture><source media="(max-width: 600px)" srcset="assets/grid-stack-small.svg"><img src="assets/grid-stack.svg" width="960" alt="C#, .NET, JavaScript, TypeScript, Node.js, Express, SQLite, EJS, HTML, CSS, Bootstrap and Git"></picture>
 
@@ -15,10 +15,12 @@
 
 <picture><source media="(max-width: 600px)" srcset="assets/grid-projects-small.svg"><img src="assets/grid-projects.svg" width="960" alt="Projects"></picture>
 
+<!-- featured:start -->
 <p align="center">
-  <a href="https://github.com/n2nyyy/Deceit"><img src="assets/grid-deceit.svg" width="410" alt="Deceit · Windows presentation assistant in C# and WinForms"></a>
-  <a href="https://github.com/n2nyyy/infosoft-exam"><img src="assets/grid-alexis.svg" width="410" alt="Alexis · Construction scheduling and billing in Node.js, EJS and SQLite"></a>
+  <a href="https://github.com/n2nyyy/Deceit"><img src="assets/grid-featured-1.svg" width="410" alt="Deceit · A floating Windows panel for questions during live demos. · C#"></a>
+  <a href="https://github.com/n2nyyy/infosoft-exam"><img src="assets/grid-featured-2.svg" width="410" alt="Alexis · Schedule construction visits, track equipment and bill clients. · EJS / JavaScript / TypeScript"></a>
 </p>
+<!-- featured:end -->
 
 <p align="center"><a href="https://github.com/n2nyyy?tab=repositories"><img src="assets/grid-repos.svg" width="45%" alt="All repositories"></a> <a href="https://github.com/n2nyyy/n2nyyy"><img src="assets/grid-source.svg" width="45%" alt="Profile source"></a></p>
 
