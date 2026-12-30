@@ -1,43 +1,29 @@
 <details>
-<summary><picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/red-terminal-mobile-still.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/red-terminal-still.webp"><source media="(max-width: 600px)" srcset="assets/red-terminal-mobile.webp"><img src="assets/red-terminal.webp" alt="Anthony (@n2nyyy) builds desktop and web apps. Click the sleeping pixel cat to wake it." width="1080"></picture></summary>
+<summary><picture><source media="(max-width: 600px)" srcset="assets/grid-intro-small.svg"><img src="assets/grid-intro.svg" width="960" alt="Anthony (@n2nyyy) builds desktop and web apps. Click the sleeping pixel cat to wake it."></picture></summary>
 
 <picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/cat-claw-loop-mobile-still.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/cat-claw-loop-still.webp"><source media="(max-width: 600px)" srcset="assets/cat-claw-loop-mobile.webp"><img src="assets/cat-claw-loop.webp" alt="The startled cat wakes up, hisses, and swipes at you, leaving three pixel claw marks." width="1080"></picture>
 
 </details>
 
-## Selected projects
+<picture><source media="(max-width: 600px)" srcset="assets/grid-log-small.svg"><img src="assets/grid-log.svg" width="960" alt="About Anthony · Deceit, Alexis and my interactive GitHub profile"></picture>
 
-### [Deceit · Presenter Panel](https://github.com/n2nyyy/Deceit)
+<picture><source media="(max-width: 600px)" srcset="assets/grid-stack-small.svg"><img src="assets/grid-stack.svg" width="960" alt="C#, .NET, JavaScript, TypeScript, Node.js, Express, SQLite, EJS, HTML, CSS, Bootstrap and Git"></picture>
 
-A floating Windows assistant that streams answers during presentations and demos. `C#` `WinForms` `.NET`
+<picture><source media="(max-width: 600px)" srcset="assets/grid-stats-small.svg"><img src="assets/grid-stats.svg" width="960" alt="134 public contributions on 34 days, 6 repositories including 5 originals. Project languages by size: EJS 52%, C# 40%, JavaScript 5%, TypeScript 3%."></picture>
+
+<picture><source media="(max-width: 600px)" srcset="assets/grid-activity-small.svg"><img src="assets/grid-activity.svg" width="960" alt="Public contributions through December 30, 2026. Longest streak of 5 days."></picture>
+
+<picture><source media="(max-width: 600px)" srcset="assets/grid-projects-small.svg"><img src="assets/grid-projects.svg" width="960" alt="Projects"></picture>
+
+<p align="center">
+  <a href="https://github.com/n2nyyy/Deceit"><img src="assets/grid-deceit.svg" width="410" alt="Deceit · Windows presentation assistant in C# and WinForms"></a>
+  <a href="https://github.com/n2nyyy/infosoft-exam"><img src="assets/grid-alexis.svg" width="410" alt="Alexis · Construction scheduling and billing in Node.js, EJS and SQLite"></a>
+</p>
+
+<p align="center"><a href="https://github.com/n2nyyy?tab=repositories">All repositories ↗</a>　·　<a href="https://github.com/n2nyyy/n2nyyy">Profile source ↗</a></p>
 
 <details>
-<summary>Inside Deceit</summary>
-
-Try the panel with a sample slide and a test response in [rehearsal mode](https://github.com/n2nyyy/Deceit#take-it-for-a-rehearsal).
-
-</details>
-
-### [Alexis Construction Services Portal](https://github.com/n2nyyy/infosoft-exam)
-
-A web portal for booking visits and managing scheduling, billing, and inventory. `Node.js` `Express` `EJS` `SQLite`
-
-<details>
-<summary>Inside the portal</summary>
-
-Clients request a visit through the public booking page. Staff manage schedules and billing from the admin dashboard. [Explore the project features ↗](https://github.com/n2nyyy/infosoft-exam#features)
-
-</details>
-
-[Browse all my repositories ↗](https://github.com/n2nyyy?tab=repositories)
-
-## Contribution activity
-
-![Red calendar showing a snapshot of my public GitHub contributions. Darker squares show lower activity and brighter squares show higher activity.](assets/red-contributions.webp)
-
-Snapshot through December 26, 2026.
-
-## The cat’s code review
+<summary>The cat’s code review</summary>
 
 A function worked until the cat sat on the keyboard. Guess which return value made it into the commit.
 
@@ -54,3 +40,7 @@ The cat left a review comment: “Needs more paws.”
 **Approved.** CI confirms that all nine lives passed.
 
 </details>
+
+</details>
+
+<picture><source media="(max-width: 600px)" srcset="assets/grid-push-small.svg"><img src="assets/grid-push.svg" width="960" alt="Terminal animation · git push origin main · Up to date"></picture>

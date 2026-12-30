@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="70" viewBox="0 0 960 70"><style>text{font-family:Consolas,'Liberation Mono',monospace}
+@keyframes reveal{0%{opacity:.6;transform:translateY(5px)}6%,95%{opacity:1;transform:translateY(0)}100%{opacity:.6;transform:translateY(5px)}}
+@keyframes flip{0%,1%{transform:scaleX(.05);opacity:.55}6%,95%{transform:scaleX(1);opacity:1}100%{transform:scaleX(.05);opacity:.25}}
+@keyframes glow{0%,100%{opacity:.42}7%,86%{opacity:1}94%{opacity:.82}}
+@keyframes light{0%,100%{opacity:.33}5%,96%{opacity:1}}
+@keyframes noise{0%,100%{opacity:.9}5%,96%{opacity:0}}
+@keyframes blink{0%,100%{opacity:.2}10%,70%{opacity:1}}
+@media(prefers-reduced-motion:reduce){g[style]{animation:none!important}g[style*="noise"]{opacity:0}}</style><rect x="1" y="1" width="958" height="68" rx="17" fill="#10070b"/><rect x="27" y="28" width="13" height="13" rx="2" fill="#ff343e"/><text x="52" y="42" font-size="23" font-weight="700" fill="#fff3ee">projects</text><text x="179" y="42" font-size="16" font-weight="500" fill="#c6a9ae">gh repo list</text></svg>
