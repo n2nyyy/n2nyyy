@@ -17,8 +17,12 @@
 
 <!-- featured:start -->
 <p align="center">
-  <a href="https://github.com/n2nyyy/Deceit"><img src="assets/grid-featured-1.svg" width="410" alt="Deceit · A floating Windows panel for questions during live demos. · C#"></a>
-  <a href="https://github.com/n2nyyy/infosoft-exam"><img src="assets/grid-featured-2.svg" width="410" alt="Alexis · Schedule construction visits, track equipment and bill clients. · EJS / JavaScript / TypeScript"></a>
+  <a href="https://github.com/n2nyyy/n2nyyy"><img src="assets/grid-repo-1512388683.svg" width="410" alt="n2nyyy · A repo for my Readme · Profile"></a>
+  <a href="https://github.com/n2nyyy/Deceit"><img src="assets/grid-repo-1512366885.svg" width="410" alt="Deceit · A floating Windows panel for questions during live demos. · C#"></a>
+  <a href="https://github.com/n2nyyy/skills-introduction-to-github"><img src="assets/grid-repo-1511511465.svg" width="410" alt="skills-introduction-to-github · My clone repository · Public repository"></a>
+  <a href="https://github.com/n2nyyy/infosoft-exam"><img src="assets/grid-repo-1360804447.svg" width="410" alt="infosoft-exam · Alexis · Schedule visits, track equipment and bill clients. · EJS / JavaScript / TypeScript"></a>
+  <a href="https://github.com/n2nyyy/imy-sush1"><img src="assets/grid-repo-998264863.svg" width="410" alt="imy-sush1 · Config files for my GitHub profile. · Public repository"></a>
+  <a href="https://github.com/n2nyyy/introduction-to-github"><img src="assets/grid-repo-1511509953.svg" width="410" alt="introduction-to-github · Get started using GitHub in less than an hour. · Fork"></a>
 </p>
 <!-- featured:end -->
 

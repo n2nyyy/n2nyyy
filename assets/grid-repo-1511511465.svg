@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="470" height="196" viewBox="0 0 470 196"><style>text{font-family:Consolas,'Liberation Mono',monospace}
+@keyframes reveal{0%{opacity:.6;transform:translateY(5px)}6%,95%{opacity:1;transform:translateY(0)}100%{opacity:.6;transform:translateY(5px)}}
+@keyframes flip{0%,1%{transform:scaleX(.05);opacity:.55}6%,95%{transform:scaleX(1);opacity:1}100%{transform:scaleX(.05);opacity:.25}}
+@keyframes glow{0%,100%{opacity:.42}7%,86%{opacity:1}94%{opacity:.82}}
+@keyframes light{0%,100%{opacity:.33}5%,96%{opacity:1}}
+@keyframes noise{0%,100%{opacity:.9}5%,96%{opacity:0}}
+@keyframes blink{0%,100%{opacity:.2}10%,70%{opacity:1}}
+@media(prefers-reduced-motion:reduce){g[style]{animation:none!important}g[style*="noise"]{opacity:0}}</style><rect x="1" y="1" width="468" height="194" rx="17" fill="#10070b"/><text x="24" y="42" font-size="21" font-weight="700" fill="#ff343e">skills-introduction-to-github</text><text x="430" y="42" font-size="22" font-weight="500" fill="#fff3ee">↗</text><g style="animation:reveal 9s 0.51s infinite both;transform-origin:center;transform-box:fill-box"><text x="24" y="86" font-size="18" font-weight="500" fill="#fff3ee">My clone repository</text></g><rect x="24" y="155" width="11" height="11" rx="1" fill="#ff343e"/><text x="49" y="166" font-size="16" font-weight="500" fill="#c6a9ae">Public repository</text><text x="344" y="166" font-size="16" font-weight="500" fill="#c6a9ae">2026-12-25</text></svg>

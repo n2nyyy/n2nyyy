@@ -42,15 +42,14 @@ const [html, repos] = await Promise.all([
   fetchPublic("https://github.com/users/" + owner + "/contributions"),
   publicRepos(),
 ]);
-const candidates = repos
-  .filter(
-    (r) => r.name !== owner && !r.fork && !r.archived && r.size && r.pushed_at,
-  )
-  .sort(
-    (a, b) =>
-      b.pushed_at.localeCompare(a.pushed_at) || a.name.localeCompare(b.name),
-  );
-const projects = candidates.filter((repo) => repo.language).slice(0, 2);
+const projects = repos.toSorted(
+  (a, b) =>
+    (b.pushed_at ?? "").localeCompare(a.pushed_at ?? "") ||
+    a.name.localeCompare(b.name),
+);
+const candidates = projects.filter(
+  (r) => r.name !== owner && !r.fork && !r.archived && r.size && r.pushed_at,
+);
 const clean = (text) =>
   text
     .replace(/[\u0000-\u001f\u007f]/g, " ")
@@ -273,23 +272,13 @@ function logPanel(mobile) {
   return content;
 }
 const defaults = new Map([
-  [
-    "Deceit",
-    ["Deceit", "A floating Windows panel for questions during live demos."],
-  ],
-  [
-    "infosoft-exam",
-    [
-      "Alexis",
-      "Schedule construction visits, track equipment and bill clients.",
-    ],
-  ],
+  ["Deceit", "A floating Windows panel for questions during live demos."],
+  ["infosoft-exam", "Alexis · Schedule visits, track equipment and bill clients."],
 ]);
 function card(repo, index) {
-  const [name, fallback] = defaults.get(repo.name) ?? [
-    repo.name,
-    repo.language + " project",
-  ];
+  const name = repo.name;
+  const fallback = defaults.get(name) ||
+    (repo.language ? repo.language + " project" : "View the repository on GitHub.");
   const description = clean(repo.description || fallback);
   const lines = [];
   let rest = description;
@@ -303,14 +292,20 @@ function card(repo, index) {
     lines.push(Array.from(rest).slice(0, cut).join(""));
     rest = Array.from(rest).slice(cut).join("").trim();
   }
-  const tags =
-    Object.keys(repoLanguages.get(repo.name)).slice(0, 3).join(" / ") || repo.language;
+  const languages = Object.keys(repoLanguages.get(name)).slice(0, 3).join(" / ");
+  const tags = [
+    repo.archived && "Archived",
+    repo.fork && "Fork",
+    name === owner && "Profile",
+    languages || repo.language,
+  ].filter(Boolean).join(" · ") || "Public repository";
+  const fontSize = Math.min(25, Math.floor(614 / Math.min(33, name.length)));
   const body =
-    txt(24, 42, clip(name, 25), 25, red, 700) +
+    txt(24, 42, clip(name, 33), fontSize, red, 700) +
     txt(430, 42, "↗", 22) +
     anim(
       "reveal",
-      0.15 + index * 0.18,
+      0.15 + (index % 10) * 0.18,
       lines.map((line, i) => txt(24, 86 + 26 * i, line, 18)).join(""),
     ) +
     rect(24, 155, 11, 11, red) +
@@ -324,8 +319,8 @@ function card(repo, index) {
       16,
       dim,
     ) +
-    txt(344, 166, repo.pushed_at.slice(0, 10), 16, dim);
-  const key = "grid-featured-" + (index + 1);
+    txt(344, 166, repo.pushed_at?.slice(0, 10) ?? "No pushes", 16, dim);
+  const key = "grid-repo-" + repo.id;
   save(key, 470, 196, body);
   const alt = esc(name + " · " + description + " · " + tags).replaceAll(
     '"',
@@ -344,7 +339,7 @@ for (const mobile of [false, true]) {
     recent.length ? 84 + recent.length * (mobile ? 91 : 59) : 121,
     logPanel(mobile),
   );
-  out("projects", 70, title(27, 42, "projects", "sorted by last push"));
+  out("projects", 70, title(27, 42, "projects", projects.length + " public · latest push first"));
 
   let stats = title(27, 41, "stats", "log scale");
   const metrics = [
@@ -493,7 +488,13 @@ const region = /<!-- featured:start -->[\s\S]*?<!-- featured:end -->/;
 if (!region.test(template)) throw Error("Missing featured project markers");
 const cards = projects.length
   ? projects.map(card).join("\n")
-  : "No public code projects yet.";
+  : "No public repositories yet.";
+const currentCards = new Set(projects.map(repo => "grid-repo-" + repo.id + ".svg"));
+for (const file of fs.readdirSync(root)) {
+  if (/^grid-repo-\d+\.svg$/.test(file) && !currentCards.has(file)) {
+    fs.unlinkSync(root + file);
+  }
+}
 const updated = template.replace(
   region,
   () => `<!-- featured:start -->

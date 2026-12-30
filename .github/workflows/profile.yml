@@ -36,9 +36,7 @@ jobs:
       - name: Publish changed charts together
         run: |
           git add README.md assets/grid-{stats,activity,push,log,projects,stack}{,-small}.svg
-          for card in assets/grid-featured-*.svg; do
-            if test -f "$card"; then git add "$card"; fi
-          done
+          git add -A -- 'assets/grid-repo-*.svg'
           if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
