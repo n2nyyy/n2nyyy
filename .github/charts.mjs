@@ -307,7 +307,7 @@ function card(repo, index) {
       lines.map((line, i) => txt(24, 86 + 26 * i, line, 18)).join(""),
     ) +
     rect(24, 155, 11, 11, red) +
-    txt(49, 166, clip(tags, 23), 16, dim) +
+    txt(49, 166, clip(tags.replaceAll("JavaScript", "JS").replaceAll("TypeScript", "TS"), 26), 16, dim) +
     txt(344, 166, repo.pushed_at.slice(0, 10), 16, dim);
   const key = "grid-featured-" + (index + 1);
   save(key, 470, 196, body);
@@ -324,7 +324,7 @@ for (const mobile of [false, true]) {
   const out = (key, h, body) => save("grid-" + key + suffix, w, h, body);
   out(
     "log",
-    recent.length ? 70 + recent.length * (mobile ? 91 : 59) : 121,
+    recent.length ? 84 + recent.length * (mobile ? 91 : 59) : 121,
     logPanel(mobile),
   );
   out("projects", 70, title(27, 42, "projects", "sorted by last push"));
