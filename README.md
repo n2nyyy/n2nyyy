@@ -11,7 +11,7 @@
 
 <picture><source media="(max-width: 600px)" srcset="assets/grid-stats-small.svg"><img src="assets/grid-stats.svg" width="960" alt="144 public contributions on 35 days, 6 repositories including 5 originals. Languages by code size across all public repositories: EJS 52%, C# 40%, JavaScript 5%, TypeScript 3%."></picture>
 
-<picture><source media="(max-width: 600px)" srcset="assets/grid-activity-small.svg"><img src="assets/grid-activity.svg" width="960" alt="Public contributions through 2026-12-31. Longest streak of 5 days."></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/grid-activity-small.svg"><img src="assets/grid-activity.svg" width="960" alt="Public contributions through 2027-01-01. Longest streak of 5 days."></picture>
 
 <picture><source media="(max-width: 600px)" srcset="assets/grid-projects-small.svg"><img src="assets/grid-projects.svg" width="960" alt="Projects"></picture>
 
