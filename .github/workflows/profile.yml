@@ -1,15 +1,11 @@
 name: Refresh profile charts
 on:
   schedule:
-    - cron: '17 0 * * *'
+    # Activity in other repositories does not trigger this repository's workflow.
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - '.github/workflows/profile.yml'
-      - '.github/charts.mjs'
-      - '.github/stack.mjs'
-      - '.github/icons.json'
 
 permissions:
   contents: write
@@ -29,16 +25,27 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Render public profile data
+      - name: Refresh and publish public profile data
         env:
           GH_TOKEN: ${{ github.token }}
-        run: node .github/charts.mjs
-      - name: Publish changed charts together
+        shell: bash
         run: |
-          git add README.md assets/grid-{stats,activity,push,log,projects,stack}{,-small}.svg
-          git add -A -- 'assets/grid-repo-*.svg'
-          if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Refresh profile activity, projects and charts"
-          git push origin HEAD:main
+          for attempt in 1 2 3; do
+            base=$(git rev-parse HEAD)
+            node .github/charts.mjs
+            git add README.md assets/grid-{stats,activity,push,log,projects,stack}{,-small}.svg
+            git add -A -- 'assets/grid-repo-*.svg'
+            if git diff --cached --quiet; then exit 0; fi
+
+            git commit -m "Refresh profile activity, projects and charts"
+            if git push origin HEAD:main; then exit 0; fi
+
+            git fetch --no-tags origin main
+            latest=$(git rev-parse FETCH_HEAD)
+            if [[ "$latest" == "$(git rev-parse HEAD)" ]]; then exit 0; fi
+            if [[ "$latest" == "$base" || "$attempt" == 3 ]]; then exit 1; fi
+            echo "main moved during the refresh. Regenerating from the new tip."
+            git checkout --detach "$latest"
+          done
