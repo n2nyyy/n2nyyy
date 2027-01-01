@@ -1,7 +1,7 @@
 <details>
 <summary><picture><source media="(max-width: 600px)" srcset="assets/grid-portrait-small.svg"><img src="assets/grid-portrait.svg" width="960" alt="Anthony (@n2nyyy) builds desktop and web apps."></picture></summary>
 
-<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cat-bully-retro-still.webp"><img src="assets/cat-bully-retro.webp" width="320" height="400" alt="Pixelated tabby cat raises a paw, swipes at the camera, and hisses."></picture></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/cat-bully-cutout-still.webp"><img src="assets/cat-bully-cutout.webp" width="320" height="400" alt="Pixelated tabby cat raises a paw, swipes at the camera, and hisses."></picture></p>
 
 </details>
 
