@@ -1,9 +1,14 @@
 name: Refresh profile charts
+run-name: ${{ inputs.source_repository && format('Refresh profile from {0}', inputs.source_repository) || 'Refresh profile charts' }}
 on:
   schedule:
-    # Activity in other repositories does not trigger this repository's workflow.
+    # Fallback for GitHub contribution updates that arrive after a push.
     - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
+    inputs:
+      source_repository:
+        description: Repository that requested the refresh
+        type: string
   push:
     branches: [main]
 

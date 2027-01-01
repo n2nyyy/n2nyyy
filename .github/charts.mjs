@@ -57,7 +57,7 @@ const clean = (text) =>
     .trim();
 async function recentCommits() {
   const entries = [];
-  for (const repo of candidates) {
+  for (const repo of projects.filter((repo) => repo.size && repo.pushed_at)) {
     // A repository last pushed before the third entry cannot contain a newer push.
     if (entries.length >= 3 && repo.pushed_at < entries[2].date) break;
     for (let page = 1; ; page++) {
