@@ -47,8 +47,15 @@ const projects = repos.toSorted(
     (b.pushed_at ?? "").localeCompare(a.pushed_at ?? "") ||
     a.name.localeCompare(b.name),
 );
-const candidates = projects.filter(
-  (r) => r.name !== owner && !r.fork && !r.archived && r.size && r.pushed_at,
+const repoLanguages = new Map();
+for (const repo of repos) {
+  repoLanguages.set(
+    repo.name,
+    await api(`repos/${owner}/${repo.name}/languages`),
+  );
+}
+const repositoriesWithActivity = projects.filter(
+  (repo) => repo.pushed_at && (repo.size || Object.keys(repoLanguages.get(repo.name)).length),
 );
 const clean = (text) =>
   text
@@ -57,7 +64,7 @@ const clean = (text) =>
     .trim();
 async function recentCommits() {
   const entries = [];
-  for (const repo of projects.filter((repo) => repo.size && repo.pushed_at)) {
+  for (const repo of repositoriesWithActivity) {
     // A repository last pushed before the third entry cannot contain a newer push.
     if (entries.length >= 3 && repo.pushed_at < entries[2].date) break;
     for (let page = 1; ; page++) {
@@ -87,13 +94,9 @@ async function recentCommits() {
   return entries.slice(0, 3);
 }
 const recent = await recentCommits();
-const repoLanguages = new Map();
-for (const repo of repos) {
-  repoLanguages.set(
-    repo.name,
-    await api(`repos/${owner}/${repo.name}/languages`),
-  );
-}
+const candidates = repositoriesWithActivity.filter(
+  (repo) => repo.name !== owner && !repo.fork && !repo.archived,
+);
 const stack = await detectStack(candidates, repoLanguages, api);
 console.log("Detected technologies", stack);
 const totals = new Map();
