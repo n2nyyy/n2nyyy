@@ -1,7 +1,7 @@
 <details>
 <summary><picture><source media="(max-width: 600px)" srcset="assets/grid-portrait-small.svg"><img src="assets/grid-portrait.svg" width="960" alt="Anthony (@n2nyyy) builds desktop and web apps."></picture></summary>
 
-<picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/midnight-claw-mobile-still.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/midnight-claw-still.webp"><source media="(max-width: 600px)" srcset="assets/midnight-claw-mobile.webp"><img src="assets/midnight-claw.webp" alt="In a rainy pixel-art room, the cat wakes beside a glowing computer, hisses and swipes at the screen." width="1080"></picture>
+<picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/lamplight-hiss-mobile-still.webp"><source media="(prefers-reduced-motion: reduce)" srcset="assets/lamplight-hiss-still.webp"><source media="(max-width: 600px)" srcset="assets/lamplight-hiss-mobile.webp"><img src="assets/lamplight-hiss.webp" alt="In a rainy pixel-art room, the cat wakes beside a glowing computer, hisses and swipes at the screen." width="1080"></picture>
 
 </details>
 
