@@ -9,7 +9,7 @@
 
 <picture><source media="(max-width: 600px)" srcset="assets/grid-stack-small.svg"><img src="assets/grid-stack.svg" width="960" alt="C#, .NET, WinForms, JavaScript, TypeScript, Node.js, Express, SQLite, EJS, HTML, CSS, Bootstrap, Playwright, Nodemon, Git, Actions"></picture>
 
-<picture><source media="(max-width: 600px)" srcset="assets/grid-stats-small.svg"><img src="assets/grid-stats.svg" width="960" alt="144 public contributions on 35 days, 6 repositories including 5 originals. Languages by code size across all public repositories: EJS 52%, C# 40%, JavaScript 5%, TypeScript 3%."></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/grid-stats-small.svg"><img src="assets/grid-stats.svg" width="960" alt="155 public contributions on 36 days, 6 repositories including 5 originals. Languages by code size across all public repositories: EJS 52%, C# 40%, JavaScript 5%, TypeScript 3%."></picture>
 
 <picture><source media="(max-width: 600px)" srcset="assets/grid-activity-small.svg"><img src="assets/grid-activity.svg" width="960" alt="Public contributions through 2027-01-01. Longest streak of 5 days."></picture>
 
@@ -18,7 +18,7 @@
 <!-- featured:start -->
 <p align="center">
   <a href="https://github.com/n2nyyy/n2nyyy"><img src="assets/grid-repo-1512388683.svg" width="410" alt="n2nyyy · A repo for my Readme · Profile"></a>
-  <a href="https://github.com/n2nyyy/Deceit"><img src="assets/grid-repo-1512366885.svg" width="410" alt="Deceit · A floating Windows panel for questions during live demos. · C#"></a>
+  <a href="https://github.com/n2nyyy/Deceit"><img src="assets/grid-repo-1512366885.svg" width="410" alt="Deceit · Windows desktop assistant for presentations and demos · C#"></a>
   <a href="https://github.com/n2nyyy/skills-introduction-to-github"><img src="assets/grid-repo-1511511465.svg" width="410" alt="skills-introduction-to-github · My clone repository · Public repository"></a>
   <a href="https://github.com/n2nyyy/infosoft-exam"><img src="assets/grid-repo-1360804447.svg" width="410" alt="infosoft-exam · Alexis · Schedule visits, track equipment and bill clients. · EJS / JavaScript / TypeScript"></a>
   <a href="https://github.com/n2nyyy/imy-sush1"><img src="assets/grid-repo-998264863.svg" width="410" alt="imy-sush1 · Config files for my GitHub profile. · Public repository"></a>
