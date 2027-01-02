@@ -11,14 +11,14 @@
 
 <picture><source media="(max-width: 600px)" srcset="assets/grid-stats-small.svg"><img src="assets/grid-stats.svg" width="960" alt="160 public contributions on 36 days, 6 repositories including 5 originals. Languages by code size across all public repositories: EJS 47%, C# 36%, Java 7%, Other 10%."></picture>
 
-<picture><source media="(max-width: 600px)" srcset="assets/grid-activity-small.svg"><img src="assets/grid-activity.svg" width="960" alt="Public contributions through 2027-01-01. Longest streak of 5 days."></picture>
+<picture><source media="(max-width: 600px)" srcset="assets/grid-activity-small.svg"><img src="assets/grid-activity.svg" width="960" alt="Public contributions through 2027-01-02. Longest streak of 5 days."></picture>
 
 <picture><source media="(max-width: 600px)" srcset="assets/grid-projects-small.svg"><img src="assets/grid-projects.svg" width="960" alt="Projects"></picture>
 
 <!-- featured:start -->
 <p align="center">
-  <a href="https://github.com/n2nyyy/sound-box-relay"><img src="assets/grid-repo-1520397623.svg" width="410" alt="sound-box-relay · Android GCash notification relay and ESP32 sound box · Java / C++"></a>
   <a href="https://github.com/n2nyyy/n2nyyy"><img src="assets/grid-repo-1512388683.svg" width="410" alt="n2nyyy · A repo for my Readme · Profile"></a>
+  <a href="https://github.com/n2nyyy/sound-box-relay"><img src="assets/grid-repo-1520397623.svg" width="410" alt="sound-box-relay · Android GCash notification relay and ESP32 sound box · Java / C++"></a>
   <a href="https://github.com/n2nyyy/Deceit"><img src="assets/grid-repo-1512366885.svg" width="410" alt="Deceit · Windows desktop assistant for presentations and demos · C#"></a>
   <a href="https://github.com/n2nyyy/infosoft-exam"><img src="assets/grid-repo-1360804447.svg" width="410" alt="infosoft-exam · Alexis · Schedule visits, track equipment and bill clients. · EJS / JavaScript / TypeScript"></a>
   <a href="https://github.com/n2nyyy/introduction-to-github"><img src="assets/grid-repo-1511509953.svg" width="410" alt="introduction-to-github · Get started using GitHub in less than an hour. · Fork"></a>
