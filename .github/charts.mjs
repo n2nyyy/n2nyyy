@@ -302,6 +302,7 @@ function card(repo, index) {
     name === owner && "Profile",
     languages || repo.language,
   ].filter(Boolean).join(" · ") || "Public repository";
+  const created = repo.created_at?.slice(0, 10);
   const fontSize = Math.min(25, Math.floor(614 / Math.min(33, name.length)));
   const body =
     txt(24, 42, clip(name, 33), fontSize, mint, 700) +
@@ -322,13 +323,12 @@ function card(repo, index) {
       16,
       dim,
     ) +
-    txt(344, 166, repo.pushed_at?.slice(0, 10) ?? "No pushes", 16, dim);
+    txt(344, 166, created || "Unknown date", 16, dim);
   const key = "grid-repo-" + repo.id;
   save(key, 470, 196, body);
-  const alt = esc(name + " · " + description + " · " + tags).replaceAll(
-    '"',
-    "&quot;",
-  );
+  const dateDescription = created ? "Created " + created : "Unknown date";
+  const alt = esc([name, description, tags, dateDescription].join(" · "))
+    .replaceAll('"', "&quot;");
   return `  <a href="https://github.com/${owner}/${repo.name}"><img src="assets/${key}.svg" width="410" alt="${alt}"></a>`;
 }
 
